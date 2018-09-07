@@ -4,6 +4,11 @@
 1. [Abstract](#abstract)
 2. [Dataset](#dataset)
 3. [Features](#features)
+4. [Methodology](#methodology)
+          i.  [Baseline](#baseline)
+         ii.  [Knowledge Transfer](#kt)
+        iii.  [Gradient Boosting](#gb)
+5. [Result](#results)
 ***
 
 ### Abstract <a name="abstract"/>
@@ -13,18 +18,34 @@ We intend to predict continuous valence and arousal affect values for movies in 
 The LIRIS-ACCEDE dataset consists of 30 movies of length varying from 3 to 28 minutes. A set of ten annotators rate each movie for the affective dimensions of arousal and valence at a frame rate of 1 sample per second, within a range of -1 to 1. The final ratings are obtained as frame-wise mean of annotations from each annotator.
 
 ### Features <a name="features"/>
-We use an assembly of audio-visual features as shown in the table below. Due to different frame rates, we synchronise the features with the annotations by computing statistics on the features along a temporal window with a shift of 1 second, thereby obtaining a feature vector for each second. The statistics computed are - mean, median, standard deviation, kurtosis, lower quartile, upper quartile, minimum, maximum and range. We choose the length of the temporal windows by maximising the mutual information between the computed features and affective dimension labels of the training set.
+We use an assembly of audio-visual features as shown in [Table 1](#table1) below. Due to different frame rates, we synchronise the features with the annotations by computing statistics on the features along a temporal window with a shift of 1 second, thereby obtaining a feature vector for each second. The statistics computed are - mean, median, standard deviation, kurtosis, lower quartile, upper quartile, minimum, maximum and range. We choose the length of the temporal windows by maximising the mutual information between the computed features and affective dimension labels of the training set.
+
+<a name = "table1"/>
 
 | Source | Features                           | FPS | Toolbox |
 |--------|------------------------------------|-----|---------|
 | Visual | Luminance, Intensity, Optical Flow | 30  | OpenCV  |
 | Audio  | MFCC, Voicing Probability, Harmonic to Noise Ratio, Zero Crossing Rate, Crossing Rate, Fundamental Frequency, Log Energy, Chroma features (12 Semitones) | 100 | OpenSmile | 
+<p align="center">
+<b>Table 1</b> Audio-Visual Features
+</p>
 
 ### Methodology <a name="methodology">
 
+#### Baseline <a name="baseline">
+We initially set up a baseline using a set of three regression schemes - linear, ridge and neural network, with and without feature selection that is based on thresholding the correlation coefficient value on the development set. All experiments are performed using Leave One Out cross validation strategy, where we use 25 movies for training, 4 for validation and 1 for testing. The results are shown below in [Table 2](#table2). 
+
+#### Knowledge Transfer <a name = "kt">
+During KT, we train models on a different dataset called _discrete_ LIRIS-ACCEDE, which contains 9800 short video clips with an average time-span of 10 seconds. We have a single valence and affect label for each video-clip
+
+#### Gradient Boosting <a name = "gb">
+
 
 ### Results <a name="results">
-| Model | Valence | Arousal |
+
+<a name = "table2"/>
+
+| Model| Valence|Arousal|
 |-------|---------|---------|
 |Linear Regression|0.06|0.06|
 |Linear Regression + FS|0.07|**0.11**|
@@ -33,3 +54,5 @@ We use an assembly of audio-visual features as shown in the table below. Due to 
 |Neural Networks|**0.12**|0.02|
 |**Knowledge Transfer**|**0.13**|**0.22**|
 |**Gradient Boosting**|**0.13**|**0.27**|
+
+**Table 2** CCC values for baseline, KT and GB
