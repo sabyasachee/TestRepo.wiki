@@ -1,2 +1,1 @@
-Signal Analysis and Interpretation Laboratory
-USC
+[Signal Analysis and Interpretation Laboratory](https://sail.usc.edu/)
