@@ -5,9 +5,9 @@
 2. [Dataset](#dataset)
 3. [Features](#features)
 4. [Methodology](#methodology)
-          i.  [Baseline](#baseline)
-         ii.  [Knowledge Transfer](#kt)
-        iii.  [Gradient Boosting](#gb)
+   1. [Baseline](#baseline)
+   2. [Knowledge Transfer](#kt)
+   3. [Gradient Boosting](#gb)
 5. [Result](#results)
 ***
 
@@ -36,10 +36,10 @@ We use an assembly of audio-visual features as shown in [Table 1](#table1) below
 We initially set up a baseline using a set of three regression schemes - linear, ridge and neural network, with and without feature selection that is based on thresholding the correlation coefficient value on the development set. All experiments are performed using Leave One Out cross validation strategy, where we use 25 movies for training, 4 for validation and 1 for testing. The results are shown below in [Table 2](#table2). 
 
 #### Knowledge Transfer <a name = "kt">
-During KT, we train models on a different dataset called _discrete_ LIRIS-ACCEDE, which contains 9800 short video clips with an average time-span of 10 seconds. We have a single valence and affect label for each video-clip
+During KT, we train models on a different dataset called _discrete_ LIRIS-ACCEDE, which contains 9800 short video clips with an average time-span of 10 seconds. We have a single valence and affect label for each video-clip that ranges from 1 to 5. We train a regression model on the same features as in [Table 1](#table1), computed for the entire duration of the video clip. The choice of regression is empirically determined to be a ridge regressor, and we use a 3 fold cross validation. In order to apply the KT model, we recompute the feature statistics for the movies over a window length of 10 seconds to match the length of clips in the discrete dataset. We learn a linear scaling of the KT model predictions on the training set, which is applied on the test set for evaluation.
 
 #### Gradient Boosting <a name = "gb">
-
+We use the gradient boosting approach similar to the one proposed by Gupta et al. We minimise mean squared error using linear regression on the feature statistics after introducing a temporal delay. We summarise the results of the KT and GB models in [Table 2](#table2)
 
 ### Results <a name="results">
 
